@@ -1,0 +1,44 @@
+{
+  "name": "last-round",
+  "productName": "Last Round",
+  "version": "0.1.0",
+  "description": "Last Round — тактический шутер 5×5",
+  "author": "Last Round",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "vendor": "node scripts/vendor.mjs",
+    "start": "npm run vendor && electron .",
+    "dist": "npm run vendor && electron-builder --win --publish never",
+    "release": "npm run vendor && electron-builder --win --publish always"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8",
+    "three": "0.160.0"
+  },
+  "build": {
+    "appId": "com.lastround.game",
+    "productName": "Last Round",
+    "directories": { "output": "dist" },
+    "files": ["main.js", "package.json", "lib/**/*", "build/icon.png", "game/**/*"],
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "deleteAppDataOnUninstall": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Last Round",
+      "artifactName": "LastRound-Setup-${version}.${ext}"
+    },
+    "publish": [{ "provider": "github", "releaseType": "release" }]
+  }
+}
