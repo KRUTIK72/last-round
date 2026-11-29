@@ -1,0 +1,59 @@
+name: Android APK
+
+# Собирает APK для друзей. Запуск: вкладка Actions → «Android APK» → Run workflow
+# (или тег вида apk-0.3.1). Готовый файл — внизу страницы запуска, раздел Artifacts → LastRound-Android.
+# Релизы не создаёт, поэтому на автообновление .exe не влияет.
+on:
+  workflow_dispatch:
+  push:
+    tags: ['apk-*']
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Зависимости
+        working-directory: apk
+        run: npm install
+
+      - name: Игра и Three.js в www
+        working-directory: apk
+        run: node scripts/prepare.mjs
+
+      - name: Проект Android
+        working-directory: apk
+        run: |
+          npx cap add android
+          node scripts/patch-android.mjs
+          npx cap sync android
+
+      - name: Сборка APK
+        working-directory: apk/android
+        run: ./gradlew assembleDebug --no-daemon
+
+      - name: Готовый файл
+        run: |
+          mkdir -p out
+          cp apk/android/app/build/outputs/apk/debug/app-debug.apk out/LastRound-Android.apk
+          ls -la out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LastRound-Android
+          path: out/LastRound-Android.apk
+          retention-days: 30

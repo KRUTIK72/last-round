@@ -1,0 +1,14 @@
+{
+  "name": "last-round-apk",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Last Round — APK для Android (оболочка Capacitor вокруг web/)",
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0",
+    "three": "0.160.0"
+  }
+}

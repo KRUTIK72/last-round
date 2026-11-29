@@ -1,0 +1,7 @@
+{
+  "appId": "com.lastround.game",
+  "appName": "Last Round",
+  "webDir": "www",
+  "backgroundColor": "#0b0f16",
+  "server": { "androidScheme": "https" }
+}
