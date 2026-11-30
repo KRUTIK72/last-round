@@ -1,0 +1,10 @@
+# Blueprint для Render: New → Blueprint → выбрать репозиторий. Кладётся в КОРЕНЬ репозитория (рядом с папкой server).
+services:
+  - type: web
+    name: last-round-relay
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm install
+    startCommand: node relay.mjs
+    healthCheckPath: /
