@@ -723,7 +723,7 @@ body.android .modal-card.full{ max-height:none; }
   .modal-card.full > .modal-head{ padding-top:6px; padding-bottom:6px; } .modal-card.full .modal-head h2{ font-size:17px; } .modal-card.full .x{ width:32px; height:32px; }
   .modal-card.full > .modal-body{ padding-top:10px; padding-bottom:14px; } .modal-card.full > .play-foot{ padding-top:8px; padding-bottom:8px; } .modal-card.full > .tabs .tab{ padding:8px 14px; }
 }
-</style></head>
+</style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="apple-mobile-web-app-title" content="Last Round"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"></head>
 <body class="side-CT android"><noscript><p style="padding:40px;color:#fff">Для игры нужен включённый JavaScript.</p></noscript>
 
 <!-- Фоновые слои -->
@@ -7544,4 +7544,4 @@ window.addEventListener('error', e => { if (Game.running) toast('Ошибка: '
 })();
 
 
-</script></body></html>
+</script><script>/* офлайн-режим и установка: только на http(s), не внутри APK (там файлы и так локальные) */if('serviceWorker' in navigator && /^https?:/.test(location.protocol) && !window.Capacitor){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}</script></body></html>

@@ -1,5 +1,5 @@
 /* Last Round — офлайн-кеш. Версия кеша меняется при каждой сборке игры. */
-const V = 'lr-174df43eb4';
+const V = 'lr-400e884170';
 const PRE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './vendor/three.module.js'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => Promise.all(PRE.map(u => c.add(u).catch(() => null)))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('lr-') && k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
